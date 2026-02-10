@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Walentynki ❤️</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        #counter {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #yes {
+            background-color: #ff4d6d;
+            color: white;
+            margin-right: 20px;
+        }
+
+        #no {
+            background-color: #ccc;
+            color: black;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Czy pójdziesz ze mną na walentynki? 💖</h1>
+        <div id="counter">Próby kliknięcia NIE: 0 😏</div>
+        <button id="yes">TAK</button>
+        <button id="no">NIE</button>
+    </div>
+
+    <audio id="wow">
+        <source src="wow-refren.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const noButton = document.getElementById("no");
+        const yesButton = document.getElementById("yes");
+        const counter = document.getElementById("counter");
+        const wow = document.getElementById("wow");
+
+        let noAttempts = 0;
+
+        function playWow() {
+            wow.currentTime = 0;
+            wow.play().catch(() => {});
+        }
+
+        noButton.addEventListener("mouseover", () => {
+            noAttempts++;
+            counter.textContent = `Próby kliknięcia NIE: ${noAttempts} 😏`;
+
+            playWow();
+
+            const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+            noButton.style.left = x + "px";
+            noButton.style.top = y + "px";
+        });
+
+        yesButton.addEventListener("click", () => {
+            alert("Wiedziałem! ❤️🥰");
+
+            const phoneNumber = "+48722235722"; // ← TU WPISZ SWÓJ NUMER
+            const message = `Kliknęła TAK 💖🥰 (prób NIE: ${noAttempts})`;
+
+            window.location.href =
+                `sms:${phoneNumber}&body=${encodeURIComponent(message)}`;
+        });
+    </script>
+
+</body>
+</html>
